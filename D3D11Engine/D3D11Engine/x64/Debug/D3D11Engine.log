@@ -1,9 +1,13 @@
 ﻿  App.cpp
+C:\Projects\D3D11Engine\D3D11Engine\App.cpp(40,40): warning C4305: аргумент: усечение из "double" в "float"
+C:\Projects\D3D11Engine\D3D11Engine\App.cpp(40,35): warning C4305: аргумент: усечение из "double" в "float"
+  Camera.cpp
   Graphics.cpp
+C:\Projects\D3D11Engine\D3D11Engine\Graphics.cpp(105,10): warning C4101: hr: неиспользованная локальная переменная
   WinMain.cpp
   Window.cpp
   Создание кода...
-C:\Projects\D3D11Engine\Window.cpp(110,1): warning C4715: Window::HandleMsgSetup: значение возвращается не при всех путях выполнения
-  D3D11Engine.vcxproj -> C:\Projects\D3D11Engine\x64\Debug\D3D11Engine.exe
-  "pwsh.exe" не является внутренней или внешней
-  командой, исполняемой программой или пакетным файлом.
+C:\Projects\D3D11Engine\D3D11Engine\Window.cpp(104,1): warning C4715: Window::HandleMsgSetup: значение возвращается не при всех путях выполнения
+  D3D11Engine.vcxproj -> C:\Projects\D3D11Engine\D3D11Engine\x64\Debug\D3D11Engine.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.

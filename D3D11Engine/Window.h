@@ -1,6 +1,5 @@
 #pragma once
 #include "motherfucker_headers.h"
-#include "Keyboard.h"
 #include <string>
 #include "Graphics.h"
 #include <memory>
@@ -19,7 +18,7 @@ private:
 		~WindowClass();
 		WindowClass(const WindowClass&) = delete;
 		WindowClass& operator=(const WindowClass&) = delete;
-		static constexpr const WCHAR* wndClassName = L"My Direct3D Engine Window";
+		static constexpr const WCHAR* wndClassName = L"Huynya";
 		static WindowClass wndClass;
 		HINSTANCE hInst;
 	};
@@ -42,7 +41,6 @@ private:
 	static LRESULT CALLBACK HandleMsgSetup(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept;
 	static LRESULT CALLBACK HandleMsgThunk(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept;
 	LRESULT HandleMsg(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept;
-	std::unique_ptr<Keyboard> kbd;
 private:
 	int width;
 	int height;

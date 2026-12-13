@@ -55,8 +55,6 @@ std::optional<int> Window::ProcessMessages() noexcept
 	return {};
 }
 
-
-
 const WCHAR* Window::WindowClass::GetName() noexcept
 {
 	return wndClassName;
@@ -85,7 +83,6 @@ Window::Window(int width, int height, const WCHAR* name) noexcept
 	ShowWindow(hWnd, SW_SHOWDEFAULT);
 	//Create graphics object
 	pGfx = std::make_unique<Graphics>(hWnd);
-	kbd = std::make_unique<Keyboard>();
 }
 
 Window::~Window()
@@ -93,6 +90,7 @@ Window::~Window()
 	DestroyWindow(hWnd);
 }
 
+// i don't understand the shit below
 LRESULT WINAPI Window::HandleMsgSetup(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept {
 	if (msg == WM_NCCREATE)
 	{
@@ -118,10 +116,7 @@ LRESULT Window::HandleMsg(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noe
 	case WM_CLOSE:
 		PostQuitMessage(0);
 		return 0;
-	case WM_CHAR:
-		kbd->OnChar(static_cast<char>(wParam));
-		break;
-	};
+	}
 
 	return DefWindowProc(hWnd, msg, wParam, lParam);
 }
