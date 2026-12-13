@@ -11,7 +11,7 @@
 
 namespace dx = DirectX;
 
-Graphics::Graphics(HWND hWnd)
+Graphics::Graphics(HWND hWnd) : camera(800, 600)
 {
 	DXGI_SWAP_CHAIN_DESC sd;
 	ZeroMemory(&sd, sizeof(sd));
@@ -124,7 +124,8 @@ void Graphics::DrawTestTriangle(float angle, float x, float y)
 		{-1.0f, 1.0f, 1.0f},
 		{1.0f, 1.0f, 1.0f}
 	};
-	ID3DBlob* pBlob = nullptr; 
+	ID3DBlob* pPixelShaderBlob = nullptr;
+	ID3DBlob* pVertexShaderBlob = nullptr;
 
 	ID3D11Buffer* pVertexBuffer = nullptr;
 	D3D11_BUFFER_DESC bd = {};
@@ -180,7 +181,7 @@ void Graphics::DrawTestTriangle(float angle, float x, float y)
 				dx::XMMatrixRotationZ(angle)*
 				dx::XMMatrixRotationX(angle)*
 				dx::XMMatrixTranslation(x, y, 4.0f) *
-				dx::XMMatrixPerspectiveFovLH( 1.0f, 3.0f / 4.0f, 0.5f, 10.0f) 
+				camera.GetView() * camera.GetProjection()
 			)
 		}
 	};
@@ -238,8 +239,12 @@ void Graphics::DrawTestTriangle(float angle, float x, float y)
 
 	//Create Pixel Shader
 	ID3D11PixelShader* pPixelShader = nullptr;
-	D3DReadFileToBlob(L"PixelShader.cso", &pBlob);
-	pDevice->CreatePixelShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(),
+	if (FAILED(D3DCompileFromFile(L"PixelShader.hlsl", nullptr, nullptr, "main", "ps_5_0",
+		D3DCOMPILE_ENABLE_STRICTNESS, 0, &pPixelShaderBlob, nullptr)))
+	{
+		return;
+	}
+	pDevice->CreatePixelShader(pPixelShaderBlob->GetBufferPointer(), pPixelShaderBlob->GetBufferSize(),
 		nullptr, &pPixelShader);
 
 	//bind pixel shader
@@ -248,8 +253,12 @@ void Graphics::DrawTestTriangle(float angle, float x, float y)
 	//Create Vertex Shader
 	ID3D11VertexShader* pVertexShader = nullptr;
 	
-	D3DReadFileToBlob(L"VertexShader.cso", &pBlob);
-	pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(),
+	if (FAILED(D3DCompileFromFile(L"VertexShader.hlsl", nullptr, nullptr, "main", "vs_5_0",
+		D3DCOMPILE_ENABLE_STRICTNESS, 0, &pVertexShaderBlob, nullptr)))
+	{
+		return;
+	}
+	pDevice->CreateVertexShader(pVertexShaderBlob->GetBufferPointer(), pVertexShaderBlob->GetBufferSize(),
 		nullptr, &pVertexShader);
 
 	//bind vertex shader
@@ -262,8 +271,8 @@ void Graphics::DrawTestTriangle(float angle, float x, float y)
 		{"Position", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},	};
 		pDevice->CreateInputLayout(
 		ied, (UINT)std::size(ied),
-		pBlob->GetBufferPointer(),
-		pBlob->GetBufferSize(),
+		pVertexShaderBlob->GetBufferPointer(),
+		pVertexShaderBlob->GetBufferSize(),
 		&pInputLayout
 	);
 
